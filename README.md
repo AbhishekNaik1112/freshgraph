@@ -1,5 +1,11 @@
 # FreshGraph
 
+[![CI](https://github.com/AbhishekNaik1112/freshgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/AbhishekNaik1112/freshgraph/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
+[![SARIF v2.1.0](https://img.shields.io/badge/SARIF-v2.1.0-0ea5e9)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
+[![MCP stdio](https://img.shields.io/badge/MCP-stdio-8b5cf6)](https://modelcontextprotocol.io/)
+
 *A CPU-light, deterministic-first knowledge freshness and contradiction auditor for AI agent and RAG knowledge bases.*
 
 **Repository:** <https://github.com/AbhishekNaik1112/freshgraph>

@@ -1,5 +1,9 @@
 name: FreshGraph Knowledge Audit
 description: Audit Markdown/OKF agent knowledge bases for usage-weighted staleness and contradictions.
+author: Abhishek G Naik
+branding:
+  icon: shield
+  color: green
 
 inputs:
   target:
