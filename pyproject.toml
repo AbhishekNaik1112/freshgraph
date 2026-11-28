@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "freshgraph"
+version = "0.1.0"
+description = "CPU-light, deterministic-first knowledge freshness and contradiction auditor for AI agent and RAG knowledge bases"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Abhishek G Naik" }]
+keywords = [
+    "rag",
+    "mcp",
+    "ai-agents",
+    "knowledge-base",
+    "staleness",
+    "contradiction-detection",
+    "sarif",
+    "cli",
+]
+dependencies = [
+    "typer>=0.24,<1.0",
+    "PyYAML>=6.0.2,<7.0",
+    "python-frontmatter>=1.1,<2.0",
+    "packaging>=24.0",
+    "markdown-it-py>=3.0,<5.0",
+    "bm25s>=0.3.0,<1.0",
+]
+
+[project.optional-dependencies]
+embed = ["fastembed>=0.9.0,<1.0"]
+mcp = ["mcp>=1.9.0,<2.0"]
+llm = ["httpx>=0.27,<1.0"]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "pytest-cov>=6.0",
+    "types-PyYAML>=6.0",
+]
+all = ["freshgraph[embed,mcp,llm]"]
+
+[project.scripts]
+freshgraph = "freshgraph.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/AbhishekNaik1112/freshgraph"
+Repository = "https://github.com/AbhishekNaik1112/freshgraph"
+Issues = "https://github.com/AbhishekNaik1112/freshgraph/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/freshgraph"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "frontmatter",
+    "frontmatter.*",
+    "bm25s",
+    "bm25s.*",
+    "rank_bm25",
+    "rank_bm25.*",
+    "httpx",
+    "mcp",
+    "mcp.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
